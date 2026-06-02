@@ -4,7 +4,7 @@ import {
   signOut, 
   onAuthStateChanged,
   GoogleAuthProvider,
-  signInWithPopup
+  signInWithRedirect
 } from 'firebase/auth';
 import { auth } from '../services/firebase';
 
@@ -24,7 +24,8 @@ export const AuthProvider = ({ children }) => {
 
   const loginWithGoogle = () => {
     const provider = new GoogleAuthProvider();
-    return signInWithPopup(auth, provider);
+    // Using redirect instead of popup for better mobile browser compatibility
+    return signInWithRedirect(auth, provider);
   };
 
   const logout = () => {
